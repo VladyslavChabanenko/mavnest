@@ -1,0 +1,46 @@
+# Based on GitHub's Android.gitignore and macOS.gitignore templates
+# https://github.com/github/gitignore
+
+# --- Gradle and Kotlin ---
+.gradle/
+build/
+.kotlin/
+
+# Local configuration file (SDK path, etc.)
+local.properties
+
+# Log files
+*.log
+
+# --- Android Studio generated files and folders ---
+captures/
+.externalNativeBuild/
+.cxx/
+*.aab
+*.apk
+output-metadata.json
+
+# --- IntelliJ / Android Studio project settings ---
+*.iml
+.idea/
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
+
+# --- Keystore files (signing keys never go in the repo) ---
+*.jks
+*.keystore
+
+# --- Google Services ---
+google-services.json
+
+# --- Android profiling ---
+*.hprof
+
+# --- macOS ---
+.DS_Store
+.localized
+__MACOSX/
+.AppleDouble
+.LSOverride
+._*
