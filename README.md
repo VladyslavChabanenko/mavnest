@@ -81,3 +81,37 @@ Mission Planner forwards to one device at a time. See [Mission Planner Simulatio
    ```
 
 On macOS, ArduPilot's guide installs the tools for the simulator but doesn't walk through running it, and few ArduPilot developers use a Mac. Expect rougher edges there than on Linux.
+
+## Developer tool: mavtool
+
+`mavtool` is a small Kotlin command-line program that listens for MAVLink 2 on **UDP port 14551** and decodes HEARTBEAT by hand, without a MAVLink library. It's where the protocol code is worked out before it goes into the app.
+
+1. Start the simulator with an output to the computer running the tool:
+
+   ```bash
+   sim_vehicle.py -v copter --console --map --out=udp:<COMPUTER_IP>:14551
+   ```
+
+2. Run the tool from the root of this repository:
+
+   ```bash
+   ./gradlew :mavtool:run
+   ```
+
+It prints a line for each heartbeat from an ArduPilot vehicle:
+
+```
+sys=1 Quadrotor Loiter ARMED {OK=1}
+```
+
+| Value | Where it comes from |
+| --- | --- |
+| System ID | the MAVLink frame header |
+| Vehicle type | HEARTBEAT `type` |
+| Flight mode | HEARTBEAT `custom_mode`, read only if `autopilot` is 3 (ArduPilot) |
+| Armed or disarmed | HEARTBEAT `base_mode`, bit 128 |
+| Counters | results of the frame checks, such as `OK` or `BAD_CRC` |
+
+Every frame's checksum is verified, and bad frames are dropped.
+
+**Limits:** flight mode names cover ArduPilot Copter only. MAVLink 1 frames are ignored, and signatures on signed frames are not verified.
